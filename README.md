@@ -14,6 +14,8 @@ Speech2Anywhere connects your voice to all Windows programs like email, chat, Wo
 ![100 percent local](https://img.shields.io/badge/100%25-local-2ea44f)
 ![Personal use license](https://img.shields.io/badge/license-personal%20use-lightgrey)
 
+<p align="center"><a href="https://apps.apple.com/us/app/speech2anywhere/id6825375098?mt=12"><img src="assets/readme-mac-app-store.svg" alt="Download on the Mac App Store" height="48"></a></p>
+
 <p align="center"><a href="https://speech2anywhere.de/en/"><img src="assets/readme-demo.gif" alt="Demo: an email is dictated and lands polished at the cursor, a voice command makes it friendlier, then a prompt is dictated to a coding agent" width="880"></a></p>
 
 The tour below runs for 70 seconds with sound and shows all features in action.
