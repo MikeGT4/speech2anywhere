@@ -58,7 +58,7 @@ Also included:
 | Speech to text | faster-whisper, `large-v3` on CUDA or `small` on the processor | Whisper `large-v3-turbo`, runs on the Mac |
 | Text cleanup | Ollama, `gemma4:12b`, or `gemma4:e4b` with little video memory and on the processor, uncensored model optional | Qwen3 8B, runs on the Mac, no Ollama needed |
 | Hardware | NVIDIA GPU with about 10 GB of free video memory (14 GB for `gemma4:12b`), or the processor | Apple silicon, macOS 15 or later, about 6.3 GB of free disk space for the two models |
-| Install | installer on the [Releases page](https://github.com/MikeGT4/speech2anywhere/releases/latest) | coming soon to the Mac App Store, see the [website](https://speech2anywhere.de/en/) |
+| Install | installer on the [Releases page](https://github.com/MikeGT4/speech2anywhere/releases/latest) | available on the [Mac App Store](https://apps.apple.com/us/app/speech2anywhere/id6825375098?mt=12) |
 
 ## Requirements
 
