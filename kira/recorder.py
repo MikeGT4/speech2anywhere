@@ -20,6 +20,29 @@ PREROLL_SAMPLES = SAMPLE_RATE * PREROLL_MS // 1000
 _AUDIO_DUMP_ENABLED = os.environ.get("KIRA_AUDIO_DUMP", "1") == "1"
 
 
+def _query_devices() -> list | None:
+    try:
+        return list(sd.query_devices())
+    except Exception:
+        log.exception(
+            "sd.query_devices() failed during resolve "
+            "(audio service mid-disconnect?); treating as unavailable",
+        )
+        return None
+
+
+def _match_input(devices: list, spec: str) -> int | None:
+    for i, d in enumerate(devices):
+        if d["max_input_channels"] > 0 and spec.lower() in d["name"].lower():
+            return i
+    return None
+
+
+def _rescan_audio_devices() -> None:
+    sd._terminate()
+    sd._initialize()
+
+
 def _dump_wav(audio: np.ndarray) -> Path | None:
     if not _AUDIO_DUMP_ENABLED or audio.size == 0:
         return None
@@ -72,14 +95,17 @@ class Recorder:
         if isinstance(spec, int):
             log.info("Recorder pinned to device id=%d", spec)
             return spec
-        try:
-            devices = list(sd.query_devices())
-        except Exception:
-            log.exception(
-                "sd.query_devices() failed during resolve "
-                "(audio service mid-disconnect?); treating as unavailable",
-            )
+        devices = _query_devices()
+        if devices is None:
             return None
+        if _match_input(devices, spec) is None and self._stream is None:
+            try:
+                _rescan_audio_devices()
+            except Exception:
+                log.warning("PortAudio rescan failed", exc_info=True)
+            devices = _query_devices()
+            if devices is None:
+                return None
         for i, d in enumerate(devices):
             if d["max_input_channels"] > 0 and spec.lower() in d["name"].lower():
                 log.info(

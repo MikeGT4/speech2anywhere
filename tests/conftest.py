@@ -5,6 +5,12 @@ import pytest
 
 
 @pytest.fixture(autouse=True)
+def _no_real_portaudio_rescan(monkeypatch):
+    monkeypatch.setattr("kira.recorder._rescan_audio_devices", lambda: None)
+    yield
+
+
+@pytest.fixture(autouse=True)
 def _no_real_clipboard_or_keys(monkeypatch):
     if sys.platform != "win32":
         yield

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.7 (05.12.2026)
+
+- Ein Mikrofon, das erst nach dem Programmstart eingesteckt oder eingeschaltet wird, findet Speech2Anywhere beim nächsten Diktat; vorher blieb es bis zum Neustart unsichtbar
+- Von 0.5.5 bis 0.7.6 aus lädt das Update in der App nur das Programmpaket
+
 ## 0.7.6 (23.11.2026)
 
 - Die Politur ändert nur noch Wörter, bei denen die Erkennung unsicher war; sicher erkannte Wörter setzt eine Gegenprüfung zurück, Füllwörter und Versprecher entfernt sie weiter

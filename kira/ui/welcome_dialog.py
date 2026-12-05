@@ -51,9 +51,7 @@ def welcomed_before() -> bool:
 _NEWS_HTML = """
 <h3>Neu in v{version}</h3>
 <ul>
-  <li>Die Politur ändert nur noch Wörter, bei denen die Erkennung unsicher war.<br>Was du deutlich gesagt hast, bleibt stehen.</li>
-  <li>Neuer Schalter „Wortgetreu“ im Reiter Politur.<br>Dann setzt die Politur nur Satzzeichen und Großschreibung.</li>
-  <li>Gelernte Korrekturen greifen erst, wenn sie zweimal vorkommen.<br>Paare, die nur nach Umformulieren aussehen, lernt Speech2Anywhere nicht mehr.</li>
+  <li>Ein Mikrofon, das du erst nach dem Start einsteckst oder einschaltest, findet Speech2Anywhere jetzt beim nächsten Diktat.<br>Ein Neustart des Programms ist dafür nicht mehr nötig.</li>
 </ul>
 """
 
@@ -196,9 +194,7 @@ Bei nativen Crashes: <code>speech2anywhere-faulthandler.log</code> daneben.</p>
 _NEWS_HTML_EN = """
 <h3>New in v{version}</h3>
 <ul>
-  <li>Clean-up now only changes words the recognition was unsure about.<br>What you said clearly stays as it is.</li>
-  <li>New “Verbatim” switch in the Clean-up tab.<br>Clean-up then only adds punctuation and capitalization.</li>
-  <li>Learned corrections apply once they show up twice.<br>Pairs that only look like rewording are no longer learned.</li>
+  <li>A microphone you plug in or switch on after startup is now found at your next dictation.<br>You no longer need to restart the app for that.</li>
 </ul>
 """
 

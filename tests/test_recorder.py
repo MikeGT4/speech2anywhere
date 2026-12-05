@@ -247,6 +247,37 @@ def test_start_resolves_device_after_arrival(monkeypatch):
     assert r._input_device == 0
 
 
+def test_start_rescans_portaudio_when_device_plugged_in_after_boot(monkeypatch):
+    state = {"devices": [{"name": "Realtek HD Audio", "max_input_channels": 2}]}
+    rescans: list[int] = []
+
+    def rescan():
+        rescans.append(1)
+        state["devices"] = [
+            {"name": "Realtek HD Audio", "max_input_channels": 2},
+            {"name": "Mikrofon (2- Shure MV7+)", "max_input_channels": 1},
+        ]
+
+    monkeypatch.setattr("kira.recorder.sd.query_devices", lambda: state["devices"])
+    monkeypatch.setattr("kira.recorder._rescan_audio_devices", rescan)
+    monkeypatch.setattr("kira.recorder.sd.InputStream", lambda **kw: _NoOpStream())
+    r = Recorder(input_device="Mikrofon (2- Shure MV7+)")
+    r.start()
+    assert rescans == [1]
+    assert r._input_device == 1
+    assert r._recording is True
+
+
+def test_resolve_device_does_not_rescan_while_stream_open(monkeypatch):
+    rescans: list[int] = []
+    monkeypatch.setattr("kira.recorder.sd.query_devices", lambda: [])
+    monkeypatch.setattr("kira.recorder._rescan_audio_devices", lambda: rescans.append(1))
+    r = Recorder(input_device="Shure")
+    r._stream = _NoOpStream()
+    assert r._resolve_device() is None
+    assert rescans == []
+
+
 def test_start_does_not_set_recording_when_input_stream_raises(monkeypatch):
     fake_devices = [
         {"name": "Mikrofon (USB Headset Pro 7.)", "max_input_channels": 1},
