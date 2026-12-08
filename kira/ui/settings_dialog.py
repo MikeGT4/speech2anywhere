@@ -51,7 +51,6 @@ def _looks_like_path(spec: str) -> bool:
 def _whisper_files_present(spec: str) -> bool:
     return _looks_like_path(spec) and (Path(spec) / "model.bin").is_file()
 
-_UNCENSORED_MODEL = "huihui_ai/Qwen3.6-abliterated:27b"
 
 _LANGUAGES = (("auto", N_("Automatisch erkennen")), *LANGUAGE_NAMES.items())
 
@@ -670,37 +669,6 @@ class SettingsDialog(QDialog):
         )
         card.add_row(tr("Zeitlimit"), tr("Dauert es länger, kommt der Text unpoliert."), self._styler_timeout)
 
-        uncensored_row = QHBoxLayout()
-        uncensored_row.setSpacing(12)
-        uncensored_btn = QPushButton(tr("Laden…"))
-        self._uncensored_btn = uncensored_btn
-        self._uncensored_tip = tr(
-            "Lädt das unzensierte Modell ({}, ~17 GB)\n"
-            "per ollama pull und trägt es als Qualitätsmodell ein. Vorher läuft\n"
-            "ein GPU-Check: das 27B-Modell braucht ~16 GB Grafikspeicher und\n"
-            "passt auf 16-GB-Karten nicht neben Whisper."
-        ).format(_UNCENSORED_MODEL)
-        uncensored_btn.setToolTip(self._uncensored_tip)
-        uncensored_btn.clicked.connect(self._offer_uncensored_model)
-        uncensored_row.addWidget(uncensored_btn)
-        badge = QLabel("18+")
-        badge.setObjectName("comicBadge")
-        badge.setFixedHeight(24)
-        badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        uncensored_row.addWidget(badge, 0, Qt.AlignmentFlag.AlignVCenter)
-        uncensored_row.addStretch()
-        card.add_row(tr("Unzensiert"), tr("Ohne Inhaltsfilter, rund 17 GB."), uncensored_row)
-        warning = QLabel(
-            tr(
-                "Die Inhaltsfilter des Modells sind entfernt. Es lehnt keine "
-                "Eingaben ab und gibt ungefilterte Ausgaben zurück."
-            )
-        )
-        warning.setObjectName("comicWarn")
-        warning.setWordWrap(True)
-        warning.setContentsMargins(0, 0, 0, 10)
-        card.add_note(warning)
-
         hint = comic.HintBubble([
             tr("Der schnelle Modus poliert fast gleich gut, nur das Bearbeiten und lange Texte werden etwas schwächer."),
         ])
@@ -1027,10 +995,6 @@ class SettingsDialog(QDialog):
             return None
         return text.strip() or None
 
-    @staticmethod
-    def _uncensored_gpu_blocks(status: str) -> bool:
-        return status in ("insufficient", "tight")
-
     def _run_update_check(self) -> None:
         from PyQt6.QtCore import QCoreApplication
         from kira.ui._update_runner import run_update_flow
@@ -1052,12 +1016,11 @@ class SettingsDialog(QDialog):
             return
         on_processor = self._compute.currentData() == "cpu"
         only_card = tr("Nur mit Grafikkarte.")
-        for widget in (self._fast_mode, self._uncensored_btn, self._hud_live_words):
+        for widget in (self._fast_mode, self._hud_live_words):
             widget.setEnabled(not on_processor)
         self._fast_mode.setToolTip(
             tr("Im Prozessor-Modus poliert immer das schnelle Modell.") if on_processor else self._fast_mode_tip
         )
-        self._uncensored_btn.setToolTip(only_card if on_processor else self._uncensored_tip)
         self._hud_live_words.setToolTip(only_card if on_processor else self._live_words_tip)
 
     def _open_help_from_settings(self) -> None:
@@ -1535,72 +1498,3 @@ class SettingsDialog(QDialog):
         loop.exec()
         return state["success"]
 
-    def _offer_uncensored_model(self) -> None:
-        from kira.gpu_check import assess
-
-        result = assess(
-            whisper_model=self._cfg.whisper.model,
-            polish_model=_UNCENSORED_MODEL,
-        )
-        if self._uncensored_gpu_blocks(result.status):
-            severity = (
-                QMessageBox.Icon.Critical
-                if result.status == "insufficient"
-                else QMessageBox.Icon.Warning
-            )
-            box = QMessageBox(self)
-            box.setIcon(severity)
-            box.setWindowTitle(tr("Speech2Anywhere: Unzensiertes Modell"))
-            box.setText(tr("Das unzensierte Modell ist für deine Grafikkarte zu groß. Trotzdem laden?"))
-            box.setInformativeText(
-                tr(
-                    "Es braucht rund 16 GB Grafikspeicher ({}). Reicht der nicht, lagert Ollama Teile auf den "
-                    "Prozessor aus, und die Politur dauert mehrere Sekunden statt Sekundenbruchteilen.\n"
-                    "\n"
-                    "{}"
-                ).format(_UNCENSORED_MODEL, result.message)
-            )
-            box.setStandardButtons(
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
-            )
-            box.setDefaultButton(QMessageBox.StandardButton.No)
-            yes = box.button(QMessageBox.StandardButton.Yes)
-            if yes is not None:
-                yes.setText(tr("Trotzdem laden"))
-            no = box.button(QMessageBox.StandardButton.No)
-            if no is not None:
-                no.setText(tr("Abbrechen"))
-            apply_light_theme(box)
-            if box.exec() != QMessageBox.StandardButton.Yes.value:
-                return
-
-        if _ollama_model_installed(_UNCENSORED_MODEL):
-            self._apply_uncensored_model()
-            return
-
-        self._start_model_pull(
-            _UNCENSORED_MODEL,
-            tr("Speech2Anywhere: Unzensiertes Modell"),
-            on_success=self._apply_uncensored_model,
-        )
-
-    def _apply_uncensored_model(self) -> None:
-        self._styler_model.setText(_UNCENSORED_MODEL)
-        message = (
-            tr(
-                "Das unzensierte Modell ist bereit und als Qualitätsmodell eingetragen ({}).\n"
-                "\n"
-                "Klick auf Speichern, dann ist es dabei."
-            ).format(_UNCENSORED_MODEL)
-        )
-        if self._fast_mode.isChecked():
-            message += (
-                tr(
-                    "\n"
-                    "\n"
-                    "Achtung: Der schnelle Modus ist an. Solange er läuft, poliert Speech2Anywhere mit dem schnellen "
-                    "Modell ({}), und das unzensierte Qualitätsmodell hat Pause. Schalte den schnellen Modus aus, "
-                    "wenn das unzensierte Modell ran soll."
-                ).format(self._cfg.styler.fast_model)
-            )
-        light_information(self, "Speech2Anywhere", message)

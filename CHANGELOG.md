@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.8 (08.12.2026)
+
+- Speech2Anywhere ist jetzt in Einklang mit der EU-KI-Verordnung in der Fassung der Verordnung (EU) 2026/1744
+- Ein unzensiertes Modell bietet Speech2Anywhere nicht mehr an; das Startbild zeigt „NO CLOUD“ statt „UNCENSORED“, und bereits eingetragene Modelle bleiben unverändert
+- Beim Bearbeiten per Sprachbefehl überarbeitet die KI nur den markierten Text, also Ton, Form, Länge, Rechtschreibung oder Sprache; verlangt ein Befehl neuen Inhalt, bleibt die Auswahl unverändert
+- Das Sprachmodell lässt sich im Reiter „Politur“ weiter wechseln, etwa gegen neuere und bessere Modelle
+- Von 0.5.5 bis 0.7.7 aus lädt das Update in der App nur das Programmpaket
+
 ## 0.7.7 (05.12.2026)
 
 - Ein Mikrofon, das erst nach dem Programmstart eingesteckt oder eingeschaltet wird, findet Speech2Anywhere beim nächsten Diktat; vorher blieb es bis zum Neustart unsichtbar

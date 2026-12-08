@@ -311,16 +311,6 @@ def test_footer_shows_copyright_and_logo(dialog):
     )
 
 
-def test_uncensored_model_message_has_real_umlauts(dialog, monkeypatch):
-    import kira.ui.settings_dialog as sd
-    shown = []
-    monkeypatch.setattr(sd, "light_information", lambda parent, title, text: shown.append(text))
-    dialog._fast_mode.setChecked(True)
-    dialog._apply_uncensored_model()
-    for ersatz in ("Qualitaets", "Aenderung", "uebernommen", "\u2014"):
-        assert ersatz not in shown[-1]
-
-
 def test_unsupported_hotkey_is_rejected_on_save(dialog, tmp_path, monkeypatch):
     import kira.ui.settings_dialog as sd
     gewarnt = []
@@ -1024,13 +1014,19 @@ def test_switching_releases_the_models_of_the_old_mode(dialog, tmp_path, monkeyp
     assert sorted(released) == [("gemma2:2b", 0), ("gemma4:e4b", 0)]
 
 
-def test_processor_mode_locks_live_words_and_the_uncensored_model(dialog):
+def test_processor_mode_locks_live_words(dialog):
     dialog._compute.setCurrentIndex(dialog._compute.findData("cpu"))
     assert not dialog._hud_live_words.isEnabled()
-    assert not dialog._uncensored_btn.isEnabled()
     dialog._compute.setCurrentIndex(dialog._compute.findData("gpu"))
     assert dialog._hud_live_words.isEnabled()
-    assert dialog._uncensored_btn.isEnabled()
+
+
+def test_settings_offer_no_uncensored_model(dialog):
+    from PyQt6.QtWidgets import QLabel, QPushButton
+    texte = " ".join(w.text() for w in dialog.findChildren(QLabel) + dialog.findChildren(QPushButton)).lower()
+    for wort in ("unzensiert", "uncensored", "abliterat", "18+"):
+        assert wort not in texte
+    assert not hasattr(dialog, "_uncensored_btn")
 
 
 def test_hugging_face_button_opens_the_gguf_search(dialog, monkeypatch):

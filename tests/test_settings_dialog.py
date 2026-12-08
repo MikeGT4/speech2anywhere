@@ -72,29 +72,6 @@ def test_resolve_edit_combo_strips_surrounding_whitespace():
     assert SettingsDialog._resolve_edit_combo(True, "  f9  ") == "f9"
 
 
-def test_uncensored_model_constant_is_verified_ollama_name():
-    from kira.ui.settings_dialog import _UNCENSORED_MODEL
-    assert _UNCENSORED_MODEL == "huihui_ai/Qwen3.6-abliterated:27b"
-
-
-def test_uncensored_gpu_blocks_warns_on_tight_and_insufficient():
-    from kira.ui.settings_dialog import SettingsDialog
-    assert SettingsDialog._uncensored_gpu_blocks("insufficient") is True
-    assert SettingsDialog._uncensored_gpu_blocks("tight") is True
-
-
-def test_uncensored_gpu_blocks_passes_on_ok_and_no_gpu():
-    from kira.ui.settings_dialog import SettingsDialog
-    assert SettingsDialog._uncensored_gpu_blocks("ok") is False
-    assert SettingsDialog._uncensored_gpu_blocks("no_gpu") is False
-
-
-def test_uncensored_model_gpu_estimate_is_27b_class():
-    from kira.gpu_check import estimate_polish_vram
-    from kira.ui.settings_dialog import _UNCENSORED_MODEL
-    assert estimate_polish_vram(_UNCENSORED_MODEL) >= 15.0
-
-
 def test_pull_worker_starts_with_cancelled_flag_false(qtbot):
     from kira.ui.settings_dialog import _PullWorker
     w = _PullWorker("any-model")

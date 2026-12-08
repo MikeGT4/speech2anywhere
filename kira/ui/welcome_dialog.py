@@ -51,7 +51,8 @@ def welcomed_before() -> bool:
 _NEWS_HTML = """
 <h3>Neu in v{version}</h3>
 <ul>
-  <li>Ein Mikrofon, das du erst nach dem Start einsteckst oder einschaltest, findet Speech2Anywhere jetzt beim nächsten Diktat.<br>Ein Neustart des Programms ist dafür nicht mehr nötig.</li>
+  <li>Dieses Update bringt Speech2Anywhere in Einklang mit der EU-KI-Verordnung in der Fassung der Verordnung (EU) 2026/1744.<br>Ein unzensiertes Modell bietet Speech2Anywhere nicht mehr an, und beim Bearbeiten per Sprachbefehl überarbeitet die KI nur den markierten Text, ohne neue Inhalte hinzuzufügen.</li>
+  <li>Alles andere bleibt, wie es ist: Du hältst die Taste, sprichst, und der Text landet dort, wo der Cursor blinkt.<br>Viel Spaß damit!</li>
 </ul>
 """
 
@@ -125,13 +126,12 @@ Häkchen. Was du dort verwirfst, lernt Speech2Anywhere nicht wieder. Die Nachric
 stammen aus Chat-Verläufen, deren Ordner in der Rohconfig unter
 <code>learning.sources</code> stehen. Alles bleibt lokal. Gelernt wird aus deutschen Diktaten.</p>
 
-<h3>6. Unzensiertes Modell (optional)</h3>
+<h3>6. Sprachmodell</h3>
 <p>Mit Grafikkarte poliert Speech2Anywhere mit <code>gemma4:12b</code>, auf kleineren Karten und auf dem
-Prozessor mit <code>gemma4:e4b</code>. Mit Grafikkarte lädt in den Einstellungen,
-Reiter „Politur“, der Knopf <b>„Laden…“</b> bei „Unzensiert“ optional
-ein abliteriertes Modell (Qwen3.6 27B, rund 17 GB), dessen Inhaltsfilter
-entfernt sind (nützlich, wenn die normale Politur Formulierungen abschwächt
-oder zurückweist). Speech2Anywhere prüft vorher deinen Grafikspeicher.</p>
+Prozessor mit <code>gemma4:e4b</code>. Im Reiter „Politur“ kannst du das Modell wechseln, etwa wenn neuere
+und bessere Modelle erscheinen. Ein unzensiertes Modell bietet Speech2Anywhere nicht mehr an, im Einklang mit der
+EU-KI-Verordnung in der Fassung der Verordnung (EU) 2026/1744. Beim Bearbeiten per Sprachbefehl überarbeitet die KI
+nur den markierten Text, also Ton, Länge, Sprache und Rechtschreibung, und fügt keine neuen Inhalte hinzu.</p>
 
 <h3>7. Updates</h3>
 <p>Speech2Anywhere prüft beim Start automatisch, ob auf GitHub eine neuere Version
@@ -194,7 +194,8 @@ Bei nativen Crashes: <code>speech2anywhere-faulthandler.log</code> daneben.</p>
 _NEWS_HTML_EN = """
 <h3>New in v{version}</h3>
 <ul>
-  <li>A microphone you plug in or switch on after startup is now found at your next dictation.<br>You no longer need to restart the app for that.</li>
+  <li>This update brings Speech2Anywhere in line with the EU AI Act as amended by Regulation (EU) 2026/1744.<br>Speech2Anywhere no longer offers an uncensored model, and when you edit by voice, the AI only reworks the selected text and adds no new content.</li>
+  <li>Everything else stays as it was: you hold the key, speak, and the text lands where your cursor blinks.<br>Have fun with it!</li>
 </ul>
 """
 
@@ -268,13 +269,12 @@ approval. What you discard there, Speech2Anywhere doesn’t learn again. The mes
 come from chat histories whose folders are listed in the raw config under
 <code>learning.sources</code>. Everything stays local. Learning works for German dictations.</p>
 
-<h3>6. Uncensored model (optional)</h3>
+<h3>6. Language model</h3>
 <p>With a graphics card Speech2Anywhere cleans up with <code>gemma4:12b</code>, on smaller cards and on the
-processor with <code>gemma4:e4b</code>. With a graphics card, the <b>“Download…”</b> button next to “Uncensored”
-on the “Clean-up” tab of the settings optionally loads
-an abliterated model (Qwen3.6 27B, about 17 GB) whose content filters
-are removed (useful when the normal clean-up tones wording down
-or refuses it). Speech2Anywhere checks your video memory first.</p>
+processor with <code>gemma4:e4b</code>. On the “Clean-up” tab you can switch to another model, for example when
+newer and better models come out. Speech2Anywhere no longer offers an uncensored model, in line with the EU AI Act
+as amended by Regulation (EU) 2026/1744. When you edit by voice, the AI only reworks the selected text, such as its
+tone, length, language and spelling, and adds no new content.</p>
 
 <h3>7. Updates</h3>
 <p>At start, Speech2Anywhere automatically checks whether a newer version

@@ -32,7 +32,7 @@ Website with all features: [speech2anywhere.de](https://speech2anywhere.de/en/),
 
 * Specialized vocabulary: on its own settings tab you can activate vocabulary for medicine, medications, law, business, science/engineering, chemistry, IT. Then, the cleanup is aware of the field and has up to five similar-sounding words for each dictation. So a wrongly heard "lefotyruxin" turns into "Levothyroxin". (In a test with 60 invented specialist dictations in German & English, 1 of 133 terms was wrong with an activated field, 8 without. For everyday dictations, nothing changed.)
 
-* Editing texts with your voice: you select text, hold F9 and say what to change (e.g. "make it friendlier") and then the text is edited directly.
+* Editing texts with your voice: you select text, hold F9 and say what to change (e.g. "make it friendlier") and then the text is edited directly. The AI only reworks what you selected, such as its tone, length, language or spelling, and adds no new content.
 
 * Everything stays on your PC. The audio and text don't leave your computer. Only for updates and downloading models, Speech2Anywhere connects to the internet.
 
@@ -48,7 +48,9 @@ Also included:
 
 * It learns from your corrections to German dictations before sending.
 
-* Any model from Ollama can be the cleanup model. This includes GGUF models from Hugging Face.
+* Any model from Ollama can be the cleanup model, so you can switch to newer and better models as they come out. This includes GGUF models from Hugging Face.
+
+* Speech2Anywhere does not offer an uncensored model. This is in line with the EU AI Act as amended by Regulation (EU) 2026/1744.
 
 * 18 styles for the live indicator at the cursor, with optional sounds.
 
@@ -58,7 +60,7 @@ Also included:
 |---|---|---|
 | Hotkey | hold **F8** or tap it in toggle mode, **F9** for AI edit commands | hold **fn** (Globe key) |
 | Speech to text | faster-whisper, `large-v3` on CUDA or `small` on the processor | Whisper `large-v3-turbo`, runs on the Mac |
-| Text cleanup | Ollama, `gemma4:12b`, or `gemma4:e4b` with little video memory and on the processor, uncensored model optional | Qwen3 8B, runs on the Mac, no Ollama needed |
+| Text cleanup | Ollama, `gemma4:12b`, or `gemma4:e4b` with little video memory and on the processor | Qwen3 8B, runs on the Mac, no Ollama needed |
 | Hardware | NVIDIA GPU with about 10 GB of free video memory (14 GB for `gemma4:12b`), or the processor | Apple silicon, macOS 15 or later, about 6.3 GB of free disk space for the two models |
 | Install | installer on the [Releases page](https://github.com/MikeGT4/speech2anywhere/releases/latest) | available on the [Mac App Store](https://apps.apple.com/us/app/speech2anywhere/id6825375098?mt=12) |
 

@@ -209,8 +209,8 @@ def test_without_a_size_from_the_library_the_layers_count_as_before(monkeypatch)
 @pytest.mark.parametrize("model,url", [
     ("gemma4:12b", "https://registry.ollama.ai/v2/library/gemma4/manifests/12b"),
     ("gemma4", "https://registry.ollama.ai/v2/library/gemma4/manifests/latest"),
-    ("huihui_ai/Qwen3.6-abliterated:27b",
-     "https://registry.ollama.ai/v2/huihui_ai/Qwen3.6-abliterated/manifests/27b"),
+    ("someone/Qwen3.6-custom:27b",
+     "https://registry.ollama.ai/v2/someone/Qwen3.6-custom/manifests/27b"),
     ("registry.ollama.ai/library/gemma4:12b", "https://registry.ollama.ai/v2/library/gemma4/manifests/12b"),
     ("hf.co/someone/model:Q4_K_M", None),
     ("localhost:5000/team/model:v1", None),

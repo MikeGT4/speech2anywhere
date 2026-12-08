@@ -790,11 +790,11 @@ async def test_verify_gpu_placement_matches_untagged_model_as_latest():
     "gemma4:12b",
     "gemma4:e4b",
     "gemma4:26b-a4b-it-qat",
-    "gemma-4-abliterated:31b-v2",
+    "gemma-4-custom:31b-v2",
     "GEMMA4:12B",
     "qwen3:8b",
     "qwen3.6:35b-a3b",
-    "huihui_ai/Qwen3.6-abliterated:35b-q4_K",
+    "someone/Qwen3.6-custom:35b-q4_K",
 ])
 def test_thinking_is_disabled_for_reasoning_models(model):
     assert _thinking_kwargs(model) == {"think": False}
@@ -1397,3 +1397,11 @@ async def test_processor_mode_never_reports_slow_polish_or_cpu_fallback():
     slow.assert_not_called()
     fallback.assert_not_called()
     assert styler._force_fast_until is None
+
+
+def test_edit_prompt_only_reworks_the_selection():
+    prompt = load_prompt("edit_command")
+    assert "Du fügst keine Inhalte, Fakten, Aussagen oder Abschnitte hinzu" in prompt
+    assert "Verlangt der Sprachbefehl zusätzlichen Inhalt" in prompt
+    assert "gib die Selektion unverändert zurück" in prompt
+    assert prompt.count("{selection}") == 1 and prompt.count("{command}") == 1
