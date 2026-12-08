@@ -32,7 +32,7 @@ Website with all features: [speech2anywhere.de](https://speech2anywhere.de/en/),
 
 * Specialized vocabulary: on its own settings tab you can activate vocabulary for medicine, medications, law, business, science/engineering, chemistry, IT. Then, the cleanup is aware of the field and has up to five similar-sounding words for each dictation. So a wrongly heard "lefotyruxin" turns into "Levothyroxin". (In a test with 60 invented specialist dictations in German & English, 1 of 133 terms was wrong with an activated field, 8 without. For everyday dictations, nothing changed.)
 
-* Editing texts with your voice: you select text, hold F9 and say what to change (e.g. "make it friendlier") and then the text is edited directly. The AI only reworks what you selected, such as its tone, length, language or spelling, and adds no new content.
+* Editing texts with your voice: you select text, hold F9 and say what to change (e.g. "make it friendlier") and then the text is edited directly. The AI is instructed to rework only what you selected, for example its tone, length, language or spelling, and to add no new content.
 
 * Everything stays on your PC. The audio and text don't leave your computer. Only for updates and downloading models, Speech2Anywhere connects to the internet.
 
