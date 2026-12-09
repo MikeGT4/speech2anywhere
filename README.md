@@ -2,11 +2,11 @@
 
 # Speech2Anywhere
 
-**You hold a key, you talk and release, and the local AI converts your speech into a beautiful text at the cursor.**
+**Build faster and save 68.8% of your typing time:** you hold a key, speak your prompt or your text and let go, and it lands at your cursor in any app and any terminal.
 
 Speech2Anywhere connects your voice to all Windows programs like email, chat, Word, web browser, terminal, code editor. You hold a key and as you speak you keep it pressed. When you release the key, a language model on your PC converts your speech into a clean text at the cursor position. If you're in a specialized area, you can enable vocabulary for medicine, law, IT or one of four other categories. That way, technical terms are also correct much more often. Everything runs without the cloud, without an account, without a subscription.
 
-**Speaking takes 68.8 percent less time than typing.** We measured this across 3,246 dictations against a typing speed of 52 words per minute, the average found by Dhakal and colleagues (CHI 2018). Your thoughts stay on what you want to say instead of on the keys, and with your hands free you can run several terminals or coding agents at once while keeping an eye on everything else on your desk.
+**Speaking takes 68.8 percent less time than typing.** We measured this across 3,246 dictations against a typing speed of 52 words per minute, the average found by Dhakal and colleagues (CHI 2018). Your head stays free for thinking instead of hunting for keys, so you can keep several terminals or coding agents going at once while each prompt lands right where your cursor is.
 
 [![Latest release](https://img.shields.io/github/v/release/MikeGT4/speech2anywhere?label=release)](https://github.com/MikeGT4/speech2anywhere/releases/latest)
 ![Windows 11, NVIDIA GPU or CPU](https://img.shields.io/badge/Windows%2011-NVIDIA%20GPU%20or%20CPU-0078d4)
@@ -16,11 +16,11 @@ Speech2Anywhere connects your voice to all Windows programs like email, chat, Wo
 
 <p align="center"><a href="https://apps.apple.com/us/app/speech2anywhere/id6825375098?mt=12"><img src="assets/readme-mac-app-store.svg" alt="Download on the Mac App Store" height="48"></a></p>
 
-<p align="center"><a href="https://speech2anywhere.de/en/"><img src="assets/readme-demo.gif" alt="Demo: an email is dictated and lands polished at the cursor, then a voice command makes it friendlier" width="880"></a></p>
+<p align="center"><a href="https://speech2anywhere.de/en/"><img src="assets/readme-demo.gif" alt="Demo: a prompt is dictated into a coding terminal and lands at the cursor, then the next terminal gets its prompt while the first one keeps working" width="880"></a></p>
 
-The tour below runs for 70 seconds with sound and shows all features in action.
+The film below runs for 40 seconds with sound and shows Speech2Anywhere with two coding agents in the terminal.
 
-https://github.com/user-attachments/assets/3bf21e94-847d-4ffb-865d-d7b9e58bb14c
+https://github.com/user-attachments/assets/d5b1b5e0-5af4-42bc-a299-48e07c3dd3fc
 
 Website with all features: [speech2anywhere.de](https://speech2anywhere.de/en/), also in [German](https://speech2anywhere.de/).
 
