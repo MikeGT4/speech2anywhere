@@ -20,7 +20,7 @@ Speech2Anywhere connects your voice to all Windows programs like email, chat, Wo
 
 The film below runs for 40 seconds with sound and shows Speech2Anywhere with two coding agents in the terminal.
 
-https://github.com/user-attachments/assets/d5b1b5e0-5af4-42bc-a299-48e07c3dd3fc
+https://github.com/user-attachments/assets/a08d8eb1-8a2a-4dea-a55f-ad9dd7f1c343
 
 Website with all features: [speech2anywhere.de](https://speech2anywhere.de/en/), also in [German](https://speech2anywhere.de/).
 
