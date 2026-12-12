@@ -59,10 +59,10 @@
     "typing-inspection": "0.4.2"
   },
   "ollama": {
-    "version": "0.40.5",
-    "url": "https://github.com/ollama/ollama/releases/download/v0.40.5/OllamaSetup.exe",
-    "sha256": "ea0b50685d382bc0af164abdbf9b41bd89abb98de14fc51e4890a7176757a519",
-    "size": 1584489392
+    "version": "0.40.22",
+    "url": "https://github.com/ollama/ollama/releases/download/v0.40.22/OllamaSetup.exe",
+    "sha256": "540e14f8a23d49aa0af3fdcd558e920834482b0c8dfcb8d61ae6356a923dd988",
+    "size": 2044830112
   },
   "models": {
     "gemma4:26b-a4b-it-qat": "2dd70431afed94dd3688d790443768c1487ed086b57147ff083851116ae4c4e4",

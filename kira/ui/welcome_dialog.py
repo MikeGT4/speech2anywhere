@@ -51,8 +51,8 @@ def welcomed_before() -> bool:
 _NEWS_HTML = """
 <h3>Neu in v{version}</h3>
 <ul>
-  <li>Dieses Update bringt Speech2Anywhere in Einklang mit der EU-KI-Verordnung in der Fassung der Verordnung (EU) 2026/1744.<br>Ein unzensiertes Modell bietet Speech2Anywhere nicht mehr an, und beim Bearbeiten per Sprachbefehl überarbeitet die KI nur den markierten Text, ohne neue Inhalte hinzuzufügen.</li>
-  <li>Alles andere bleibt, wie es ist: Du hältst die Taste, sprichst, und der Text landet dort, wo der Cursor blinkt.<br>Viel Spaß damit!</li>
+  <li>Speech2Anywhere empfiehlt jetzt Ollama 0.40.22.<br>In dieser Fassung stürzt Ollama nicht mehr ab, wenn beim Herunterladen eines Modells eine fehlerhafte Antwort aus dem Netz kommt.</li>
+  <li>Ist bei dir eine ältere Fassung installiert, meldet sich Speech2Anywhere einmal und bietet dir das geprüfte Setup im Tray-Menü unter „Ollama-Empfehlung ansehen…“ an.<br>Neue Installationen bringen Ollama 0.40.22 gleich mit.</li>
 </ul>
 """
 
@@ -194,8 +194,8 @@ Bei nativen Crashes: <code>speech2anywhere-faulthandler.log</code> daneben.</p>
 _NEWS_HTML_EN = """
 <h3>New in v{version}</h3>
 <ul>
-  <li>This update brings Speech2Anywhere in line with the EU AI Act as amended by Regulation (EU) 2026/1744.<br>Speech2Anywhere no longer offers an uncensored model, and when you edit by voice, the AI only reworks the selected text and adds no new content.</li>
-  <li>Everything else stays as it was: you hold the key, speak, and the text lands where your cursor blinks.<br>Have fun with it!</li>
+  <li>Speech2Anywhere now recommends Ollama 0.40.22.<br>In this version, Ollama no longer crashes when a broken answer comes in from the network while a model is downloading.</li>
+  <li>If you have an older version installed, Speech2Anywhere tells you once and offers the verified setup in the tray menu under “View Ollama recommendation…”.<br>New installations include Ollama 0.40.22 right away.</li>
 </ul>
 """
 

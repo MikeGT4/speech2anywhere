@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.9 (12.12.2026)
+
+- Speech2Anywhere empfiehlt jetzt Ollama 0.40.22; in dieser Fassung stürzt Ollama nicht mehr ab, wenn beim Herunterladen eines Modells eine fehlerhafte Antwort aus dem Netz kommt
+- Ist eine ältere Fassung installiert, meldet sich Speech2Anywhere einmal und bietet das geprüfte Setup im Tray-Menü unter „Ollama-Empfehlung ansehen…“ an; neue Installationen bringen Ollama 0.40.22 gleich mit
+- Von 0.5.5 bis 0.7.8 aus lädt das Update in der App nur das Programmpaket
+
 ## 0.7.8 (08.12.2026)
 
 - Speech2Anywhere ist jetzt in Einklang mit der EU-KI-Verordnung in der Fassung der Verordnung (EU) 2026/1744
