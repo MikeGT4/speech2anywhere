@@ -7,7 +7,12 @@
 </p>
 
 <p align="center">
+  <a href="https://alternativeto.net/software/speech2anywhere/about/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme-alternativeto-dark.svg"><img src="assets/readme-alternativeto-light.svg" alt="Speech2Anywhere on AlternativeTo" width="159" height="54"></picture></a>
   <a href="https://www.producthunt.com/products/speech2anywhere"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=1404583&amp;theme=dark"><img src="https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=1404583&amp;theme=light" alt="Speech2Anywhere on Product Hunt" width="250" height="54"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://devhunt.org/tool/speech2anywhere"><img src="https://img.shields.io/badge/listed_on-DevHunt-b4531a?style=for-the-badge&amp;labelColor=1f2328" alt="listed on DevHunt"></a>
 </p>
 
 # Speech2Anywhere
