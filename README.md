@@ -1,5 +1,15 @@
 <p align="center"><img src="assets/readme-splash.jpg" alt="Speech2Anywhere" width="720"></p>
 
+<p align="center"><a href="https://apps.apple.com/us/app/speech2anywhere/id6825375098?mt=12"><img src="assets/readme-mac-app-store.svg" alt="Download on the Mac App Store" height="48"></a></p>
+
+<p align="center">
+  <a href="https://peerlist.io/mikepollow/project/speech2anywhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme-peerlist-dark.svg"><img src="assets/readme-peerlist-light.svg" alt="Peerlist Launchpad: rank 25 of 480 projects" width="281" height="90"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://www.producthunt.com/products/speech2anywhere"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=1404583&amp;theme=dark"><img src="https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=1404583&amp;theme=light" alt="Speech2Anywhere on Product Hunt" width="250" height="54"></picture></a>
+</p>
+
 # Speech2Anywhere
 
 **Build faster and save 68.8% of your typing time:** you hold a key, speak your prompt or your text and let go, and it lands at your cursor in any app and any terminal.
@@ -13,8 +23,6 @@ Speech2Anywhere connects your voice to all Windows programs like email, chat, Wo
 ![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-black)
 ![100 percent local](https://img.shields.io/badge/100%25-local-2ea44f)
 ![Personal use license](https://img.shields.io/badge/license-personal%20use-lightgrey)
-
-<p align="center"><a href="https://apps.apple.com/us/app/speech2anywhere/id6825375098?mt=12"><img src="assets/readme-mac-app-store.svg" alt="Download on the Mac App Store" height="48"></a></p>
 
 <p align="center"><a href="https://speech2anywhere.de/en/"><img src="assets/readme-demo.gif" alt="Demo: a prompt is dictated into a coding terminal and lands at the cursor, then the next terminal gets its prompt while the first one keeps working" width="880"></a></p>
 
